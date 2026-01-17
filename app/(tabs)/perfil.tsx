@@ -23,7 +23,7 @@ import { useAuthStore } from '../../src/stores/authStore';
 
 export default function PerfilScreen() {
   const router = useRouter();
-  const { usuario, clearAuth } = useAuthStore();
+  const { usuario, logout } = useAuthStore();
 
   const handleLogout = () => {
     Alert.alert(
@@ -35,7 +35,7 @@ export default function PerfilScreen() {
           text: 'Sair',
           style: 'destructive',
           onPress: () => {
-            clearAuth();
+            logout();
             router.replace('/(auth)/login');
           },
         },

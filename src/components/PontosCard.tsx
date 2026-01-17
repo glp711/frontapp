@@ -5,33 +5,57 @@ import { Colors } from '../constants/colors';
 
 interface PontosCardProps {
   pontos: number;
-  nome?: string;
+  nome: string;
 }
 
-export const PontosCard: React.FC<PontosCardProps> = ({ pontos }) => {
+/**
+ * 💳 PONTOS CARD - Layout Minimalista com Pattern
+ * 
+ * Design clean e horizontal com pattern de fundo:
+ * - Nome do cliente no topo
+ * - "Cliente Green" como subtítulo
+ * - Saldo atual à direita
+ * - Ícone de info
+ * - Pattern image de fundo
+ */
+
+export const PontosCard: React.FC<PontosCardProps> = ({ pontos, nome }) => {
   return (
     <View style={styles.container}>
+      {/* Pattern Background */}
       <Image
         source={require('../../assets/patternpontos.png')}
         style={styles.patternImage}
         resizeMode="cover"
       />
       
+      {/* Overlay sutil */}
+      <View style={styles.overlay} />
+
+      {/* Content */}
       <View style={styles.content}>
-        <View style={styles.textContainer}>
-          <Text style={styles.label}>SALDO DISPONÍVEL</Text>
-          <View style={styles.pointsRow}>
-            <Text style={styles.points}>{pontos.toLocaleString('pt-BR')}</Text>
-            <Text style={styles.pointsUnit}></Text>
+        {/* Header */}
+        <View style={styles.header}>
+          <View style={styles.userInfo}>
+            <Text style={styles.userName}>{nome}</Text>
+            <Text style={styles.userTier}>Cliente Green</Text>
           </View>
-          <Text style={styles.subtitle}>PONTOS ACUMULADOS</Text>
+          
+          <Ionicons 
+            name="information-circle-outline" 
+            size={24} 
+            color="rgba(255, 255, 255, 0.7)" 
+          />
         </View>
 
-        <Ionicons 
-          name="chevron-forward" 
-          size={24} 
-          color="rgba(255, 255, 255, 0.5)" 
-        />
+        {/* Saldo */}
+        <View style={styles.saldoContainer}>
+          <Text style={styles.saldoLabel}>Saldo Atual</Text>
+          <View style={styles.pontosContainer}>
+            <Text style={styles.pontosValue}>{pontos.toLocaleString('pt-BR')}</Text>
+            <Text style={styles.pontosUnit}>pt</Text>
+          </View>
+        </View>
       </View>
     </View>
   );
@@ -39,19 +63,20 @@ export const PontosCard: React.FC<PontosCardProps> = ({ pontos }) => {
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: Colors.primary, // Verde escuro
     marginHorizontal: 16,
     marginTop: -15,
-    borderRadius: 20,
+    borderRadius: 16,
     overflow: 'hidden',
-    backgroundColor: Colors.primary,
-    minHeight: 140,
-    position: 'relative',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 12,
-    elevation: 10,
+    elevation: 8,
+    position: 'relative',
   },
+
+  // Pattern
   patternImage: {
     position: 'absolute',
     top: 0,
@@ -60,49 +85,72 @@ const styles = StyleSheet.create({
     bottom: 0,
     width: '100%',
     height: '100%',
-    opacity: 1,
+    opacity: 0.3,
   },
+  
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+  },
+
+  // Content
   content: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 24,
+    padding: 20,
     position: 'relative',
     zIndex: 10,
   },
-  textContainer: {
+
+  // Header
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 16,
+  },
+  userInfo: {
     flex: 1,
   },
-  label: {
-    fontSize: 11,
-    color: 'rgba(255, 255, 255, 0.8)',
-    fontWeight: '600',
-    letterSpacing: 1.2,
-    marginBottom: 8,
+  userName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 2,
   },
-  pointsRow: {
+  userTier: {
+    fontSize: 13,
+    color: 'rgba(255, 255, 255, 0.7)',
+    fontWeight: '500',
+  },
+
+  // Saldo
+  saldoContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  saldoLabel: {
+    fontSize: 14,
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontWeight: '500',
+  },
+  pontosContainer: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    marginBottom: 4,
+    gap: 4,
   },
-  points: {
-    fontSize: 48,
-    fontWeight: '700',
-    color: '#D4AF37',
-    letterSpacing: -1.5,
-    lineHeight: 52,
-  },
-  pointsUnit: {
-    fontSize: 20,
-    color: '#D4AF37',
-    fontWeight: '600',
-    marginLeft: 4,
-  },
-  subtitle: {
-    fontSize: 13,
+  pontosValue: {
+    fontSize: 24,
+    fontWeight: 'bold',
     color: '#FFFFFF',
-    fontWeight: '700',
-    letterSpacing: 0.5,
+  },
+  pontosUnit: {
+    fontSize: 14,
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontWeight: '500',
   },
 });
 

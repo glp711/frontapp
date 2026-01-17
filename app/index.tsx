@@ -6,11 +6,10 @@ import {
   ScrollView,
   TouchableOpacity,
   RefreshControl,
-  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { Colors } from '../src/constants/colors';
+import { Colors, Shadows, Spacing } from '../src/constants/colors';
 import { useAuthStore } from '../src/stores/authStore';
 import { PontosCard } from '../src/components/PontosCard';
 import { SorteioDestaque } from '../src/components/SorteioDestaque';
@@ -22,14 +21,15 @@ import { listarMinhasNotas } from '../src/api/notas';
 import { getFriendlyErrorMessage, getSuccessMessage } from '../src/utils/errorMessages';
 
 /**
- * 🏠 HOME - Versão Melhorada
+ * 🏠 HOME PREMIUM - Verde Escuro Emerald
  * 
- * Tela inicial com:
- * - Card de pontos destacado
- * - Sorteio em destaque
- * - Ações rápidas com gradientes
- * - Últimas notas cadastradas
- * - Estatísticas
+ * Tela inicial com visual premium:
+ * ✅ Header com gradiente verde escuro
+ * ✅ PontosCard premium
+ * ✅ Stats coloridos
+ * ✅ Ações rápidas melhoradas
+ * ✅ Sorteio em destaque
+ * ✅ Últimas notas com visual elegante
  */
 
 export default function HomeScreen() {
@@ -122,55 +122,66 @@ export default function HomeScreen() {
         />
       }
     >
-      {/* Header com saudação */}
+      {/* Header Premium com Verde Escuro */}
       <View style={styles.header}>
         <View>
           <Text style={styles.greeting}>Olá, {usuario?.nome || 'Visitante'}! 👋</Text>
-          <Text style={styles.subgreeting}></Text>
+          <Text style={styles.subgreeting}>Bem-vindo ao Metrópole Club</Text>
         </View>
       </View>
 
-      {/* Card de Pontos */}
+      {/* Card de Pontos Premium */}
       <PontosCard
         pontos={usuario?.pontos || 0}
         nome={usuario?.nome || ''}
       />
 
-      {/* Estatísticas Rápidas */}
+      {/* Estatísticas Coloridas */}
       <View style={styles.statsContainer}>
-        <View style={styles.statCard}>
-          <Ionicons name="receipt-outline" size={24} color={Colors.primary} />
+        {/* Notas do Mês - Verde */}
+        <View style={[styles.statCard, { borderColor: Colors.primaryAlpha[20] }]}>
+          <View style={[styles.statIconContainer, { backgroundColor: Colors.primaryAlpha[10] }]}>
+            <Ionicons name="receipt-outline" size={24} color={Colors.primary} />
+          </View>
           <Text style={styles.statValue}>{stats.notasMes}</Text>
           <Text style={styles.statLabel}>Notas este mês</Text>
         </View>
-        <View style={styles.statCard}>
-          <Ionicons name="trending-up-outline" size={24} color="#D4AF37" />
-          <Text style={styles.statValue}>+{stats.pontosGanhosMes}</Text>
+
+        {/* Pontos do Mês - Dourado */}
+        <View style={[styles.statCard, { borderColor: Colors.goldAlpha[20] }]}>
+          <View style={[styles.statIconContainer, { backgroundColor: Colors.goldAlpha[10] }]}>
+            <Ionicons name="trending-up-outline" size={24} color={Colors.points.gold} />
+          </View>
+          <Text style={[styles.statValue, { color: Colors.points.gold }]}>+{stats.pontosGanhosMes}</Text>
           <Text style={styles.statLabel}>Pontos este mês</Text>
         </View>
       </View>
 
-      {/* Ações Rápidas */}
+      {/* Ações Rápidas Premium */}
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Ações Rápidas</Text>
         <View style={styles.actionsGrid}>
+          {/* Cadastrar Nota - Verde Escuro */}
           <TouchableOpacity
             style={[styles.actionCard, styles.actionPrimary]}
             onPress={() => router.push('/(tabs)/notas')}
+            activeOpacity={0.8}
           >
-            <View style={styles.actionIcon}>
+            <View style={[styles.actionIcon, { backgroundColor: Colors.primaryAlpha[10] }]}>
               <Ionicons name="receipt" size={28} color={Colors.primary} />
             </View>
             <Text style={styles.actionTitle}>Cadastrar Nota</Text>
             <Text style={styles.actionSubtitle}>Ganhe pontos com suas compras</Text>
           </TouchableOpacity>
 
+          {/* Ver Sorteios - Dourado */}
           <TouchableOpacity
             style={[styles.actionCard, styles.actionSecondary]}
             onPress={() => router.push('/(tabs)/sorteios')}
+            activeOpacity={0.8}
           >
-            <View style={styles.actionIcon}>
-              <Ionicons name="gift" size={28} color="#D4AF37" />
+            <View style={[styles.actionIcon, { backgroundColor: Colors.goldAlpha[10] }]}>
+              <Ionicons name="gift" size={28} color={Colors.points.gold} />
             </View>
             <Text style={styles.actionTitle}>Ver Sorteios</Text>
             <Text style={styles.actionSubtitle}>Participe e concorra a prêmios</Text>
@@ -193,7 +204,7 @@ export default function HomeScreen() {
         </View>
       )}
 
-      {/* Últimas Notas */}
+      {/* Últimas Notas Premium */}
       {ultimasNotas.length > 0 && (
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
@@ -206,28 +217,33 @@ export default function HomeScreen() {
           {ultimasNotas.map((nota) => (
             <View key={nota.id} style={styles.notaCard}>
               <View style={styles.notaIcon}>
-                <Ionicons name="receipt" size={20} color={Colors.primary} />
+                <Ionicons name="storefront" size={20} color={Colors.primary} />
               </View>
               <View style={styles.notaInfo}>
                 <Text style={styles.notaLoja}>{nota.loja?.nome || 'Loja'}</Text>
                 <Text style={styles.notaData}>
-                  {new Date(nota.data_registro).toLocaleDateString('pt-BR')}
+                  {new Date(nota.data_registro).toLocaleDateString('pt-BR', {
+                    day: '2-digit',
+                    month: 'short',
+                  })}
                 </Text>
               </View>
               <View style={styles.notaPontos}>
                 <Text style={styles.notaPontosValue}>+{nota.pontos_gerados}</Text>
-                <Text style={styles.notaPontosLabel}>pontos</Text>
+                <Text style={styles.notaPontosLabel}>pts</Text>
               </View>
             </View>
           ))}
         </View>
       )}
 
-      {/* Dica */}
+      {/* Dica Premium */}
       <View style={styles.tipCard}>
-        <Ionicons name="bulb" size={24} color="#F59E0B" />
+        <View style={styles.tipIconContainer}>
+          <Ionicons name="bulb" size={24} color={Colors.warning} />
+        </View>
         <View style={styles.tipContent}>
-          <Text style={styles.tipTitle}>💡 Dica</Text>
+          <Text style={styles.tipTitle}>💡 Dica do Dia</Text>
           <Text style={styles.tipText}>
             Cada R$ 1,00 em compras = 10 pontos! Quanto mais você compra, mais chances de ganhar.
           </Text>
@@ -243,8 +259,10 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: Colors.gray[50],
   },
+  
+  // Header Premium com Verde Escuro
   header: {
     backgroundColor: Colors.primary,
     padding: 20,
@@ -261,13 +279,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#FFF',
     opacity: 0.9,
+    fontWeight: '500',
   },
 
-  // Estatísticas
+  // Estatísticas Premium
   statsContainer: {
     flexDirection: 'row',
     gap: 12,
     paddingHorizontal: 16,
+    marginTop: 16,
     marginBottom: 8,
   },
   statCard: {
@@ -276,23 +296,29 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 16,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
+    ...Shadows.sm,
+    borderWidth: 1,
+  },
+  statIconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
   },
   statValue: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#111827',
-    marginTop: 8,
+    color: Colors.text.primary,
+    marginTop: 4,
   },
   statLabel: {
     fontSize: 12,
-    color: '#6B7280',
+    color: Colors.text.secondary,
     marginTop: 4,
     textAlign: 'center',
+    fontWeight: '500',
   },
 
   // Seções
@@ -309,7 +335,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#111827',
+    color: Colors.text.primary,
     marginBottom: 12,
   },
   seeAllText: {
@@ -318,7 +344,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
-  // Ações Rápidas
+  // Ações Rápidas Premium
   actionsGrid: {
     flexDirection: 'row',
     gap: 12,
@@ -328,25 +354,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     padding: 20,
     borderRadius: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    ...Shadows.md,
   },
   actionPrimary: {
     borderWidth: 2,
-    borderColor: `${Colors.primary}20`,
+    borderColor: Colors.primaryAlpha[20],
   },
   actionSecondary: {
     borderWidth: 2,
-    borderColor: '#D4AF3720',
+    borderColor: Colors.goldAlpha[20],
   },
   actionIcon: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#F9FAFB',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -354,16 +375,16 @@ const styles = StyleSheet.create({
   actionTitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#111827',
+    color: Colors.text.primary,
     marginBottom: 4,
   },
   actionSubtitle: {
     fontSize: 12,
-    color: '#6B7280',
+    color: Colors.text.secondary,
     lineHeight: 16,
   },
 
-  // Últimas Notas
+  // Últimas Notas Premium
   notaCard: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -371,17 +392,13 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     marginBottom: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 2,
-    elevation: 1,
+    ...Shadows.xs,
   },
   notaIcon: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: `${Colors.primary}15`,
+    backgroundColor: Colors.primaryAlpha[10],
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -392,12 +409,12 @@ const styles = StyleSheet.create({
   notaLoja: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#111827',
+    color: Colors.text.primary,
     marginBottom: 2,
   },
   notaData: {
     fontSize: 12,
-    color: '#6B7280',
+    color: Colors.text.secondary,
   },
   notaPontos: {
     alignItems: 'flex-end',
@@ -405,14 +422,14 @@ const styles = StyleSheet.create({
   notaPontosValue: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#D4AF37',
+    color: Colors.points.gold,
   },
   notaPontosLabel: {
     fontSize: 11,
-    color: '#6B7280',
+    color: Colors.text.secondary,
   },
 
-  // Dica
+  // Dica Premium
   tipCard: {
     flexDirection: 'row',
     backgroundColor: '#FFFBEB',
@@ -423,6 +440,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#FEF3C7',
     gap: 12,
+    ...Shadows.xs,
+  },
+  tipIconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#FEF3C7',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   tipContent: {
     flex: 1,

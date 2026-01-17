@@ -74,7 +74,6 @@ export const CustomTabBarFAB: React.FC<CustomTabBarFABProps> = ({
               accessibilityRole="button"
               accessibilityState={isFocused ? { selected: true } : {}}
               accessibilityLabel={options.tabBarAccessibilityLabel}
-              testID={options.tabBarTestID}
               onPress={onPress}
               style={styles.tab}
               activeOpacity={0.7}
@@ -124,7 +123,6 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    backdropFilter: 'blur(10px)',
     height: Platform.OS === 'ios' ? 65 : 55,
     paddingBottom: Platform.OS === 'ios' ? 18 : 6,
     paddingTop: 4,
